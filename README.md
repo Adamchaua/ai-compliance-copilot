@@ -17,13 +17,13 @@ A browser extension that inspects prompts to public LLMs and flags PII, credenti
 
 > **Status:** v0.1.x, pre-1.0. The detection pipeline is production-ready; rule coverage, ergonomics, and the public API are still moving. Pin a tag if you depend on specific behavior.
 
-## Why
+## 🔍 Why
 
 Pasting customer records, access keys, or internal source into a public LLM is a leak with no recall. Enterprise DLP catches some of this at the network edge; nothing catches it at the prompt box. This extension runs the check there, in the content script, before the request is issued.
 
 No account, no backend, no telemetry. The detection engine is a pure-TypeScript package with unit tests; you can read the rules in [`packages/detection-engine/src/rules.ts`](packages/detection-engine/src/rules.ts).
 
-## Screenshots
+## 🖼️ Screenshots
 
 ### Overlay
 
@@ -57,7 +57,7 @@ Rendered inline on the LLM page the moment you try to send. Severity decides whe
   </tr>
 </table>
 
-## Install
+## ⚡ Install
 
 ### From source
 
@@ -80,7 +80,7 @@ Then in Chrome or Edge:
 
 Submission is pending. Track in the [issues tracker](https://github.com/lennardgeissler/ai-compliance-copilot/issues).
 
-## Architecture
+## 🏗️ Architecture
 
 ```
   Prompt input  ──►  Adapter (per tool)  ──►  Content script
@@ -107,7 +107,7 @@ Everything above the overlay runs synchronously in the content script. No networ
 
 Deep dives: [architecture](docs/architecture.md) · [detection engine](docs/detection-engine.md) · [policy engine](docs/policy-engine.md) · [threat model](docs/threat-model.md) · [privacy](docs/privacy.md).
 
-## Detection
+## 🧠 Detection
 
 Rules combine regex, validators (Luhn, example-domain filters, known-test-card denylist), and a context heuristic that suppresses matches surrounded by words like `example`, `sample`, or `Beispiel`.
 
@@ -123,7 +123,7 @@ Rules combine regex, validators (Luhn, example-domain filters, known-test-card d
 
 Detection is heuristic — false positives and false negatives are expected. The rule set is tuned against a corpus in [`packages/detection-engine/src/__tests__`](packages/detection-engine/src/__tests__); contributions welcome.
 
-## Supported LLMs
+## 🤖 Supported LLMs
 
 | Tool                                 | Host                             | Status                                                                              |
 | ------------------------------------ | -------------------------------- | ----------------------------------------------------------------------------------- |
@@ -136,7 +136,7 @@ Detection is heuristic — false positives and false negatives are expected. The
 
 Adding a tool is one adapter file in [`apps/extension/src/adapters/`](apps/extension/src/adapters/).
 
-## Repository layout
+## 📦 Repository Layout
 
 ```
 apps/
@@ -151,21 +151,21 @@ scripts/                Release and publish helpers
 
 pnpm workspaces + Turborepo. An optional enterprise dashboard lives in a separate, non-public repo; the extension is fully functional without it.
 
-## Privacy
+## 🛡️ Privacy
 
 - **No outbound network calls** in standalone mode. Verifiable by watching the DevTools Network tab or reading [`manifest.json`](apps/extension/public/manifest.json) — `host_permissions` are limited to the LLM domains the extension needs to operate on.
 - Detection runs on-device; no analytics SDK or telemetry in the extension bundle.
 - Redaction is in-memory. The sanitized prompt replaces the original only on explicit user action.
 - When the optional dashboard is connected, metadata about incidents (not prompt content) is sent to the configured endpoint. Fields are enumerated in [docs/privacy.md](docs/privacy.md); a full transparency report is tracked in [#21](https://github.com/lennardgeissler/ai-compliance-copilot/issues/21).
 
-## Non-goals
+## 🚫 Non-goals
 
 - **Not a substitute for enterprise DLP.** Endpoint and network-layer controls remain the authoritative enforcement point; this extension is the last-mile UX in the browser.
 - **Not a guarantee.** Detection is heuristic. A user can disable the extension, override a warn, or paste into an unsupported tool. Treat the compliance score as a signal, not a contract.
 - **Not an exfiltration monitor.** There is no activity stream to a backend in standalone mode by design. If you need that, run the optional dashboard.
 - **Not scanning attachments or images** yet — file-upload coverage is tracked in [#31](https://github.com/lennardgeissler/ai-compliance-copilot/issues/31).
 
-## Roadmap
+## 🗺️ Roadmap
 
 Tracked on the [public roadmap board](https://github.com/users/LennardGeissler/projects/2) and the [issues tracker](https://github.com/lennardgeissler/ai-compliance-copilot/issues). Near-term themes:
 
@@ -174,7 +174,7 @@ Tracked on the [public roadmap board](https://github.com/users/LennardGeissler/p
 - **Supply-chain trust** — signed releases + SBOM ([#18](https://github.com/lennardgeissler/ai-compliance-copilot/issues/18)), reproducible builds ([#17](https://github.com/lennardgeissler/ai-compliance-copilot/issues/17)), CodeQL in CI ([#36](https://github.com/lennardgeissler/ai-compliance-copilot/issues/36)).
 - **Platform** — Firefox and Edge add-on stores ([#11](https://github.com/lennardgeissler/ai-compliance-copilot/issues/11)), plugin API for custom detectors ([#14](https://github.com/lennardgeissler/ai-compliance-copilot/issues/14)).
 
-## Contributing
+## 🤝 Contributing
 
 Start with [issues labeled `good first issue`](https://github.com/lennardgeissler/ai-compliance-copilot/labels/good%20first%20issue). High-value PRs:
 
@@ -185,10 +185,10 @@ Start with [issues labeled `good first issue`](https://github.com/lennardgeissle
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). By contributing you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Security
+## 🔐 Security
 
 Please do **not** file public issues for security bugs. Use the [private security advisory](../../security/advisories/new) flow described in [SECURITY.md](SECURITY.md).
 
-## License
+## 📄 License
 
 [MIT](LICENSE) © Lennard Geißler
